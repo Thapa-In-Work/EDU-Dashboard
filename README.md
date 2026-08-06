@@ -1,6 +1,6 @@
 # 🎓 EduSmart AI — EDU-Dashboard
 
-> A full-stack, AI-powered Educational Platform & Learning Management System (LMS) with role-tailored dashboards for **Students**, **Teachers**, **Parents**, and **Admins**.
+EduSmart AI is a full-stack educational platform with a React/Vite frontend and a PHP/MySQL backend. It simulates an AI-powered learning management system where four user roles — **Student, Teacher, Parent, and Admin** — each get their own themed dashboard, all sharing a common visual shell.
 
 ![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -10,69 +10,105 @@
 
 ---
 
-## 📌 Project Overview
-
-**EduSmart AI** is a modern single-page web application built with a React frontend and a lightweight PHP/MySQL authentication backend. It simulates a complete educational ecosystem featuring role-specific views unified under a sleek, cohesive shell.
-
-### 👥 Multi-Role Dashboards
-- 🎓 **Student Dashboard:** Highly interactive learning hub complete with analytics, study utilities, and custom quizzes.
-- 👨‍🏫 **Teacher Dashboard:** Course creation, student application approval/rejection, and assignment/grading lists.
-- 👪 **Parent Dashboard:** Child progress monitoring, exam grade tracking, fee management, and GPA trend analysis.
-- 🛡️ **Admin Dashboard:** System-wide user administration, course controls, platform revenue tracking, and analytics charts.
-
----
-
-## ✨ Key Features
-
-### 🤖 AI-Powered Capabilities
-* **Predictive Analytics & Rule-Based Engine:** Tracks study progress, subject mastery, and predicts GPAs using a local dataset stored in `localStorage`.
-* **Adaptive Recommendations:** Generates customized study advice based on specific weak topics and performance metrics.
-* **Multi-Mode AI Chatbot:**
-  * **Local Mode:** Context-aware canned answers capable of pulling live analytics (GPA, at-risk subjects).
-  * **API Mode:** Integrates with [OpenRouter](https://openrouter.ai/) for real LLM dynamic responses using custom persona prompts per user role.
-* **Dynamic Assessments:** Integrates with the free [OpenTriviaDB API](https://opentdb.com/) to fetch live trivia/quiz questions and update real-time user metrics.
-
-### 🧰 Integrated Student Toolset
-The **Student View** contains 13 dedicated sub-pages:
-* 📊 **Dashboard & Analytics:** Progress metrics, GPA predictions, and weekly study hour charts.
-* 📚 **Course Management & Notes:** Interactive course progression, markdown note-taking, and note highlighter tool.
-* ⏱️ **Productivity Tools:** Built-in Pomodoro Timer, Study Music player, and interactive Calendar.
-* 📜 **Certificates & Assessments:** Automated quiz evaluations and printable achievement badges.
-
----
-
-## 🛠️ Tech Stack Summary
+## Tech Stack
 
 | Area | Technologies / Libraries |
 | :--- | :--- |
 | **Frontend Core** | React 19, Vite 8, React Router 7 |
 | **Styling & Icons** | Tailwind CSS v4, Lucide React (`lucide-react`) |
-| **Data Visualization**| Recharts |
+| **Data Visualization** | Recharts |
 | **Code Quality** | Oxlint |
 | **Backend API** | PHP 8 (PDO), MySQL |
-| **External APIs** | OpenTriviaDB (Quizzes), OpenRouter API (LLM Chat) |
+| **External APIs** | Gemini API (Chat + Recommendations), OpenTriviaDB (Quizzes) |
 
 ---
 
-## 📁 File Structure
+## Project Overview
 
-```text
+The app is a single-page app using `react-router-dom`. `src/App.jsx` maps public pages (`/`, `/login`, `/about`, `/contact`, `/pricing`, `/terms`, `/privacy`) plus four role dashboards: `/dashboard` (student), `/teacher`, `/parent`, and `/admin`.
+
+**Shared UI shell** — `AppShell.jsx` is the backbone: a dark sidebar with icon nav, a mobile drawer, skeleton-loading on page switches, a brand header ("EduSmart AI"), and a logout button. A `RoleSwitcher` dropdown in the header lets you jump between the four roles instantly. A `FloatingChat` widget is mounted app-wide for quick access to the Gemini assistant, and a `NotificationBell` provides an in-app notifications dropdown.
+
+**Student dashboard** (`src/pages/student/`) is the richest area with 13 sub-pages reached from the sidebar: Dashboard home, Courses, Assignments, Online Assessment, AI Chatbot, AI Recommendations, Predictive Analytics, Notes, Note Highlighter, Pomodoro Timer, Study Music, Calendar, and Certificates. The dashboard home shows stat cards (progress, predicted GPA, study hours, streak), course progress bars, a weekly study bar chart, and upcoming assessments.
+
+**AI features:**
+
+- `src/data/studentDataset.js` — a seed dataset of quiz attempts across six CS subjects, stored in `localStorage`, with analytics (predicted GPA, topic mastery, weak areas).
+- `src/data/recommendations.js` — rule-based study recommendations from weak topics and mastery, used as a fallback.
+- `AIChatbot.jsx` (shared) + `FloatingChat.jsx` — chat widgets powered by **Gemini** through a PHP backend proxy (`backend/chat.php`), with streaming responses and per-role personas.
+- `RecommendationsPage.jsx` — **Gemini-generated** study recommendations via `backend/recommendations.php` (cached up to 24h), with automatic fallback to the rule-based engine.
+- `AssessmentPage` pulls trivia questions from the free OpenTriviaDB API and records results into the analytics dataset.
+
+**Other role dashboards** are self-contained mock CRUD apps with static seed data: Teacher (course management, student applications, assignment & grading lists), Parent (child progress, exam results, fees, GPA trend chart), Admin (user/course management, revenue & enrollment charts).
+
+---
+
+## Gemini Setup
+
+1. Create the database and tables:
+
+```bash
+mysql -u root < backend/schema.sql
+mysql -u root < backend/schema_ai.sql
+```
+
+2. Copy `backend/.env.example` to `backend/.env` and add your Gemini API key:
+
+```env
+GEMINI_API_KEY="your-key-here"
+```
+
+3. Serve the `backend/` folder with a PHP server so the Vite `/api` proxy can reach it:
+
+```bash
+php -S localhost:8000 -t backend/
+```
+
+`backend/chat.php` and `backend/recommendations.php` call the Gemini API server-side — your key never reaches the browser. Chat history and recommendation caching are stored in MySQL (`chat_messages`, `recommendation_cache`).
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # start Vite dev server
+npm run build    # production build to dist/
+npm run preview  # preview the production build
+npm run lint     # run oxlint
+```
+
+---
+
+## File Structure
+
+```
 EDU-Dashboard/
-├── index.html               # Vite HTML entry point
-├── package.json             # Frontend dependencies & scripts
-├── vite.config.js           # Vite server configuration & API proxy setup
-├── .oxlintrc.json           # Linter configuration
-├── backend/                 # PHP & MySQL Auth API
-│   ├── config.php           # PDO connection & session bootstrap
-│   ├── schema.sql           # Database schema & user table
-│   └── login.php            # Session & authentication handlers
-└── src/
-    ├── main.jsx, App.jsx    # Application routing & startup logic
-    ├── components/          # Reusable UI shells, background animations, & navigation
-    ├── data/                # Initial seed datasets & recommendation engines
-    └── pages/
-        ├── shared/          # Global widgets (AI Chatbot, Role Switcher)
-        ├── student/         # Student layout + 13 interactive feature pages
-        ├── teacher/         # Teacher workspace & grading screens
-        ├── parent/          # Parent overview & fee tracking
-        └── admin/           # Platform user & course administration
+├─ index.html                 # Vite entry
+├─ package.json               # deps: react, react-router, tailwind, recharts, lucide
+├─ vite.config.js             # /api proxy → localhost:8000
+├─ .oxlintrc.json             # lint config (npm run lint)
+├─ public/                    # icons.svg, favicon.svg
+├─ backend/                   # PHP + MySQL API
+│  ├─ config.php              # .env loader, PDO connection, session, AI helpers
+│  ├─ schema.sql              # edusmart DB, users table
+│  ├─ schema_ai.sql           # chat_messages, recommendation_cache tables
+│  ├─ chat.php                # Gemini chat (GET history / POST streaming)
+│  ├─ recommendations.php     # Gemini recommendations (cached)
+│  ├─ login.php / signup.php / logout.php / check_session.php
+│  └─ .env.example            # Gemini API key template
+└─ src/
+   ├─ main.jsx, App.jsx       # router setup
+   ├─ App.css, index.css
+   ├─ components/             # AppShell, SiteShell, FloatingChat, NotificationBell, BackToTop
+   ├─ lib/                    # geminiApi.js (chat/recs client helpers)
+   ├─ data/                   # studentDataset.js, recommendations.js
+   └─ pages/
+      ├─ LandingPage, AuthPage, AboutPage, ContactPage,
+      │  PricingPage, TermsPage, PrivacyPage
+      ├─ shared/              # AIChatbot.jsx, RoleSwitcher.jsx
+      ├─ student/             # Layout + 13 pages (Dashboard, Courses, Quiz,
+      │                       #  Chatbot, Recommendations, Predictions, Notes,
+      │                       #  Highlighter, Pomodoro, Music, Calendar, Certificates)
+      ├─ teacher/  ├─ parent/ ├─ admin/   # role dashboards + per-role ChatbotPage
+```
