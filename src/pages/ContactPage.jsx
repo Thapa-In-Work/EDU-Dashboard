@@ -48,7 +48,7 @@ export default function ContactPage() {
       <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="bg-white rounded-3xl border border-slate-100 shadow-xl shadow-violet-500/5 p-8 sm:p-10">
           {sent ? (
-            <div className="text-center py-12 animate-pop">
+            <div className="text-center py-12">
               <div className="h-16 w-16 mx-auto rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center">
                 <CheckCircle2 size={30} />
               </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   placeholder="Tell us what's on your mind..."
                   className="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-200 focus:border-violet-400 transition resize-none" />
               </div>
-              <button type="submit" className="btn-primary btn-shine w-full flex items-center justify-center gap-2 text-white text-sm font-bold py-3 rounded-xl">
+              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2 text-white text-sm font-bold py-3 rounded-xl">
                 Send Message <Send size={15} />
               </button>
               <p className="text-[11px] text-slate-400 text-center">This is a demo form — no data is actually transmitted.</p>

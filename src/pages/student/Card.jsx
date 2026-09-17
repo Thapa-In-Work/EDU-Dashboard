@@ -1,6 +1,6 @@
 export default function Card({ title, action, icon: Icon, children, className = "" }) {
   return (
-    <div className={`bg-white rounded-2xl border border-slate-100 shadow-sm p-4 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 ${className}`}>
+    <div className={`bg-white rounded-2xl border border-slate-100 shadow-sm p-4 hover:shadow-md transition-shadow ${className}`}>
       {title && (
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">

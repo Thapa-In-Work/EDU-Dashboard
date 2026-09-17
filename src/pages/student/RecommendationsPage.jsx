@@ -1,10 +1,12 @@
-import { useMemo } from "react";
-import { Sparkles, FileWarning, ClipboardList, Target, Video, FileText, BookOpen, Brain, Clock, ArrowRight, RefreshCw } from "lucide-react";
+import { useMemo, useState, useEffect } from "react";
+import { Sparkles, FileWarning, ClipboardList, Target, Video, FileText, BookOpen, Brain, Clock, ArrowRight, RefreshCw, Zap } from "lucide-react";
 import Card from "./Card";
 import { loadData } from "../../data/studentDataset";
 import { getRecommendations, buildLearningPath, weeklyPlan } from "../../data/recommendations";
+import { fetchAiRecommendations } from "../../lib/geminiApi";
 
 const TYPE_ICONS = { video: Video, notes: FileText, quiz: ClipboardList, article: BookOpen };
+const TYPE_LABELS = { video: "Video", notes: "Notes", quiz: "Quiz", article: "Article" };
 
 const BAR_COLORS = {
   sky: "bg-sky-500",
@@ -30,28 +32,82 @@ function ResourceItem({ r }) {
   );
 }
 
+function toResource(r, i) {
+  return {
+    id: `ai-${i}`,
+    title: r.title,
+    type: TYPE_ICONS[r.type] ? r.type : "article",
+    typeLabel: TYPE_LABELS[r.type] || "Resource",
+    duration: r.duration || "",
+    subjectName: r.subject || "",
+    reason: r.reason || "",
+    priority: typeof r.priority === "number" ? r.priority : 0,
+    tags: Array.isArray(r.tags) ? r.tags : [],
+  };
+}
+
 export default function RecommendationsPage() {
   const data = useMemo(() => loadData(), []);
-  const { recs, analytics } = useMemo(() => getRecommendations(data), [data]);
+  const local = useMemo(() => getRecommendations(data), [data]);
   const path = useMemo(() => buildLearningPath(data), [data]);
   const plan = useMemo(() => weeklyPlan(data), [data]);
 
-  const weakRecs = recs.filter((r) => r.priority === 0);
-  const exploreRecs = recs.filter((r) => r.priority === 1);
+  const [ai, setAi] = useState(null);
+  const [aiLoading, setAiLoading] = useState(true);
+
+  function loadAi() {
+    setAiLoading(true);
+    fetchAiRecommendations({ ttlHours: 24 })
+      .then((res) => setAi({ recommendations: Array.isArray(res.recommendations) ? res.recommendations.map(toResource) : [], cached: !!res.cached, cachedAt: res.cachedAt || "" }))
+      .catch((err) => setAi({ error: err.message }))
+      .finally(() => setAiLoading(false));
+  }
+
+  useEffect(() => {
+    loadAi();
+    return () => setAi(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const activeRecs = ai && !ai.error ? ai.recommendations : local.recs;
+  const weakRecs = activeRecs.filter((r) => (r.priority ?? 0) === 0);
+  const exploreRecs = activeRecs.filter((r) => (r.priority ?? 0) !== 0);
   const totalHours = plan.reduce((a, p) => a + p.hours, 0);
+  const useGemini = ai && !ai.error && ai.recommendations.length > 0;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-violet-500" />
-          <p className="text-xs text-slate-400">
-            {recs.length} recommendations generated from your quiz history, {analytics.data.attempts.length} attempts &amp; study activity
-          </p>
+          {useGemini ? (
+            <p className="text-xs text-slate-400">
+              {ai.recommendations.length} Gemini-powered recommendations from your quiz history &amp; study activity
+            </p>
+          ) : (
+            <p className="text-xs text-slate-400">
+              {local.recs.length} recommendations generated from your quiz history, {local.analytics.data.attempts.length} attempts &amp; study activity
+            </p>
+          )}
         </div>
-        <span className="flex items-center gap-1 text-[11px] text-emerald-600 bg-emerald-50 rounded-full px-2.5 py-1 font-medium">
-          <RefreshCw size={11} /> Updated live from your data
-        </span>
+        <div className="flex items-center gap-2">
+          {aiLoading && <span className="text-[11px] text-slate-400 animate-pulse">Generating with Gemini…</span>}
+          {!aiLoading && useGemini && (
+            <span className="flex items-center gap-1 text-[11px] text-emerald-600 bg-emerald-50 rounded-full px-2.5 py-1 font-medium">
+              <Zap size={11} /> Gemini · {ai.cached ? "cached" : "fresh"}
+            </span>
+          )}
+          {!aiLoading && ai && ai.error && (
+            <span className="flex items-center gap-1 text-[11px] text-amber-600 bg-amber-50 rounded-full px-2.5 py-1 font-medium">
+              Gemini offline — using rule-based
+            </span>
+          )}
+          {!aiLoading && ai && ai.error && (
+            <button onClick={loadAi} className="flex items-center gap-1 text-[11px] text-violet-600 hover:text-violet-700 font-medium">
+              <RefreshCw size={11} /> Retry
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -123,9 +179,9 @@ export default function RecommendationsPage() {
         <div>
           <p className="text-xs font-semibold text-slate-700">How this works</p>
           <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
-            The recommender uses content-based filtering: it scores your mastery on every topic from quiz attempts and assignments,
-            identifies topics below 60%, and pairs them with matching notes, videos, and practice quizzes from the resource library.
-            Your learning path is ordered by predicted exam score so at-risk subjects get attention first.
+            {useGemini
+              ? "Gemini analyses your quiz history, mastery scores, predicted GPA and at-risk subjects, then generates resource and study recommendations. Results are cached on the server for 24 hours."
+              : "The recommender uses content-based filtering: it scores your mastery on every topic from quiz attempts and assignments, identifies topics below 60%, and pairs them with matching notes, videos, and practice quizzes from the resource library. Your learning path is ordered by predicted exam score so at-risk subjects get attention first."}
           </p>
         </div>
       </div>

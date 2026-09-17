@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, UserCheck, ClipboardList, FileCheck2, Bot, Mail,
-  DollarSign, Bell, TrendingUp, Award, Flame, Send, Search, ArrowRight
+  DollarSign, TrendingUp, Award, Flame, Send, Search, ArrowRight
 } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, LineChart, Line, CartesianGrid, Tooltip } from "recharts";
 import ParentChatbot from "./ChatbotPage";
@@ -122,20 +122,14 @@ export default function ParentDashboard() {
       onLogout={() => navigate("/")}
       header={
         <>
-          <button className="relative h-9 w-9 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:border-violet-200 transition">
-            <Bell size={15} className="text-slate-500" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 text-[9px] bg-rose-500 text-white rounded-full flex items-center justify-center">3</span>
-          </button>
           <RoleSwitcher currentRole="parent" />
         </>
       }
     >
         {activeNav === "Dashboard" && (
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
-              <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-fuchsia-300/20 blur-2xl pointer-events-none" />
-              <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="rounded-3xl bg-violet-700 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-white/70 tracking-wide uppercase">Parent Portal</p>
                   <h2 className="text-xl sm:text-2xl font-bold mt-1.5 truncate">Welcome back, Parent</h2>
@@ -228,11 +222,9 @@ export default function ParentDashboard() {
 
         {activeNav === "Track Child" && (
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
-              <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-fuchsia-300/20 blur-2xl pointer-events-none" />
-              <div className="relative flex items-center gap-4 flex-wrap">
-                <div className="h-14 w-14 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-lg font-bold shrink-0">
+            <div className="rounded-3xl bg-violet-700 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
+              <div className="flex items-center gap-4 flex-wrap">
+                <div className="h-14 w-14 rounded-full bg-white/30 flex items-center justify-center text-lg font-bold shrink-0">
                   {child.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -240,7 +232,7 @@ export default function ParentDashboard() {
                   <p className="text-lg font-bold mt-0.5 truncate">{child.name}</p>
                   <p className="text-xs text-white/80">{child.grade} · {child.school}</p>
                 </div>
-                <span className="px-3 py-1 text-xs font-medium bg-white/20 backdrop-blur text-white rounded-full shrink-0">Live Tracking</span>
+                <span className="px-3 py-1 text-xs font-medium bg-white/30 text-white rounded-full shrink-0">Live Tracking</span>
               </div>
             </div>
 
@@ -410,7 +402,7 @@ export default function ParentDashboard() {
                 <div className="flex items-center gap-2">
                   <input value={msgInput} onChange={(e) => setMsgInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && sendMessage()}
                     placeholder="Type a message..." className="flex-1 px-3 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-200" />
-                  <button onClick={sendMessage} className="h-10 w-10 rounded-xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white flex items-center justify-center hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25"><Send size={15} /></button>
+                  <button onClick={sendMessage} className="h-10 w-10 rounded-xl bg-violet-600 text-white flex items-center justify-center hover:bg-violet-700 transition shadow-md shadow-violet-600/25"><Send size={15} /></button>
                 </div>
               </div>
             </div>

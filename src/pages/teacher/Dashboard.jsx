@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Users, ClipboardList, Bot, Sparkles,
-  Calendar, Mail, Bell, Search,
+  Calendar, Mail, Search,
   Plus, Pencil, Trash2, X, Check, Ban, TrendingUp, Send, ArrowRight,
   FileCheck2, School
 } from "lucide-react";
@@ -152,20 +152,14 @@ export default function TeacherDashboard() {
       onLogout={() => navigate("/")}
       header={
         <>
-          <button className="relative h-9 w-9 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:border-violet-200 transition">
-            <Bell size={15} className="text-slate-500" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 text-[9px] bg-rose-500 text-white rounded-full flex items-center justify-center">{pendingApps}</span>
-          </button>
           <RoleSwitcher currentRole="teacher" />
         </>
       }
     >
         {activeNav === "Dashboard" && (
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
-              <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-fuchsia-300/20 blur-2xl pointer-events-none" />
-              <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="rounded-3xl bg-violet-700 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-white/70 tracking-wide uppercase">Teaching Hub</p>
                   <h2 className="text-xl sm:text-2xl font-bold mt-1.5 truncate">Welcome back, Professor</h2>
@@ -181,23 +175,23 @@ export default function TeacherDashboard() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-                <div className="h-9 w-9 rounded-xl bg-linear-to-br from-violet-500 to-purple-500 text-white flex items-center justify-center mb-2"><School size={18} /></div>
+                <div className="h-9 w-9 rounded-xl bg-violet-500 text-white flex items-center justify-center mb-2"><School size={18} /></div>
                 <p className="text-xs text-slate-400 font-medium">My Courses</p>
                 <p className="text-2xl font-bold text-slate-800 mt-0.5">{totalCourses}</p>
               </div>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-                <div className="h-9 w-9 rounded-xl bg-linear-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center mb-2"><Users size={18} /></div>
+                <div className="h-9 w-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center mb-2"><Users size={18} /></div>
                 <p className="text-xs text-slate-400 font-medium">Total Students</p>
                 <p className="text-2xl font-bold text-slate-800 mt-0.5">{totalStudents}</p>
               </div>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-                <div className="h-9 w-9 rounded-xl bg-linear-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center mb-2"><ClipboardList size={18} /></div>
+                <div className="h-9 w-9 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-2"><ClipboardList size={18} /></div>
                 <p className="text-xs text-slate-400 font-medium">Pending Applications</p>
                 <p className="text-2xl font-bold text-slate-800 mt-0.5">{pendingApps}</p>
                 <p className="text-xs text-amber-600 font-medium mt-1">Requires review</p>
               </div>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-                <div className="h-9 w-9 rounded-xl bg-linear-to-br from-sky-500 to-cyan-500 text-white flex items-center justify-center mb-2"><TrendingUp size={18} /></div>
+                <div className="h-9 w-9 rounded-xl bg-sky-500 text-white flex items-center justify-center mb-2"><TrendingUp size={18} /></div>
                 <p className="text-xs text-slate-400 font-medium">Avg. Class Score</p>
                 <p className="text-2xl font-bold text-slate-800 mt-0.5">78%</p>
                 <p className="text-xs text-sky-600 font-medium mt-1">↑ 4% this month</p>
@@ -247,7 +241,7 @@ export default function TeacherDashboard() {
           <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-800 text-sm">Course Management</h3>
-              <button onClick={openAdd} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+              <button onClick={openAdd} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
                 <Plus size={14} /> Add Course
               </button>
             </div>
@@ -307,7 +301,7 @@ export default function TeacherDashboard() {
                   </select>
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
-                  <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+                  <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
                     {editing ? "Update Course" : "Add Course"}
                   </button>
                 </div>
@@ -379,7 +373,7 @@ export default function TeacherDashboard() {
           <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-800 text-sm">Assignment Management</h3>
-              <button onClick={() => setAssignModal(true)} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+              <button onClick={() => setAssignModal(true)} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
                 <Plus size={14} /> New Assignment
               </button>
             </div>
@@ -406,7 +400,7 @@ export default function TeacherDashboard() {
                         <td className="py-3">
                           <div className="flex items-center gap-2">
                             <div className="h-1.5 w-24 bg-slate-100 rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-violet-500 to-purple-500 rounded-full" style={{ width: `${pct}%` }} />
+                              <div className="h-full bg-violet-500 rounded-full" style={{ width: `${pct}%` }} />
                             </div>
                             <span className="text-[10px] text-slate-400">{pct}%</span>
                           </div>
@@ -440,7 +434,7 @@ export default function TeacherDashboard() {
                   </div>
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
-                  <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">Create Assignment</button>
+                  <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">Create Assignment</button>
                 </div>
               </form>
             </Modal>

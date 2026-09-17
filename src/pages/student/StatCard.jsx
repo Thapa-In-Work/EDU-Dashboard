@@ -10,7 +10,7 @@ const ACCENTS = {
 export default function StatCard({ icon: Icon, label, value, sub, accent = "violet" }) {
   const a = ACCENTS[accent];
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 flex flex-col gap-3 min-w-40 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 flex flex-col gap-3 min-w-40 hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between">
         <div className={`h-9 w-9 rounded-xl ${a.bg} ${a.text} flex items-center justify-center`}>
           <Icon size={18} />

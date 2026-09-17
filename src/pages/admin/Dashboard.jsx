@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Users, BookOpen, DollarSign, ShieldCheck, Search,
-  Plus, Pencil, Trash2, X, Bell, GraduationCap, Sparkles, Settings, Activity,
+  Plus, Pencil, Trash2, X, GraduationCap, Sparkles, Settings, Activity,
   Bot, ArrowRight
 } from "lucide-react";
 import AdminChatbot from "./ChatbotPage";
@@ -147,7 +147,7 @@ function UserForm({ data, onChange, onSubmit, editing }) {
       <Select label="Status" name="status" value={data.status} onChange={onChange} options={STATUSES} />
       <Input label="Courses Enrolled" name="courses" type="number" value={data.courses} onChange={onChange} />
       <div className="flex gap-3 justify-end pt-2">
-        <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+        <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
           {editing ? "Update User" : "Add User"}
         </button>
       </div>
@@ -164,7 +164,7 @@ function CourseForm({ data, onChange, onSubmit, editing }) {
       <Input label="Enrolled Students" name="students" type="number" value={data.students} onChange={onChange} />
       <Select label="Status" name="status" value={data.status} onChange={onChange} options={["Active", "Inactive"]} />
       <div className="flex gap-3 justify-end pt-2">
-        <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+        <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
           {editing ? "Update Course" : "Add Course"}
         </button>
       </div>
@@ -413,20 +413,14 @@ export default function AdminDashboard() {
       onLogout={() => navigate("/")}
       header={
         <>
-          <button className="relative h-9 w-9 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:border-violet-200 transition">
-            <Bell size={15} className="text-slate-500" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 text-[9px] bg-rose-500 text-white rounded-full flex items-center justify-center">4</span>
-          </button>
           <RoleSwitcher currentRole="admin" />
         </>
       }
     >
         {activeNav === "Dashboard" && (
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
-              <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-fuchsia-300/20 blur-2xl pointer-events-none" />
-              <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="rounded-3xl bg-violet-700 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-white/70 tracking-wide uppercase">Admin Panel</p>
                   <h2 className="text-xl sm:text-2xl font-bold mt-1.5 truncate">Welcome back, Admin</h2>
@@ -497,14 +491,14 @@ export default function AdminDashboard() {
                     key={t}
                     onClick={() => setUserTab(t)}
                     className={`px-4 py-2 text-xs font-medium rounded-xl transition ${
-                      userTab === t ? "bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white shadow-sm" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                      userTab === t ? "bg-violet-600 text-white shadow-sm" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                     }`}
                   >
                     {t}
                   </button>
                 ))}
               </div>
-              <button onClick={openAddUser} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+              <button onClick={openAddUser} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
                 <Plus size={14} /> Add User
               </button>
             </div>
@@ -524,7 +518,7 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-800 text-sm">Course Management</h3>
-              <button onClick={openAddCourse} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-xl hover:from-violet-700 hover:via-purple-700 hover:to-fuchsia-700 transition shadow-md shadow-violet-600/25">
+              <button onClick={openAddCourse} className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-violet-600 rounded-xl hover:bg-violet-700 transition shadow-md shadow-violet-600/25">
                 <Plus size={14} /> Add Course
               </button>
             </div>
@@ -539,15 +533,15 @@ export default function AdminDashboard() {
         {activeNav === "Analytics" && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-              <div className="p-6 rounded-xl bg-gradient-to-br from-violet-50 to-white border border-violet-100">
+              <div className="p-6 rounded-xl bg-violet-50 border border-violet-100">
                 <p className="text-3xl font-bold text-violet-600">{totalUsers}</p>
                 <p className="text-xs text-slate-500 mt-1">Total Registered Users</p>
               </div>
-              <div className="p-6 rounded-xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100">
+              <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-100">
                 <p className="text-3xl font-bold text-emerald-600">{totalCourses}</p>
                 <p className="text-xs text-slate-500 mt-1">Active Courses</p>
               </div>
-              <div className="p-6 rounded-xl bg-gradient-to-br from-amber-50 to-white border border-amber-100">
+              <div className="p-6 rounded-xl bg-amber-50 border border-amber-100">
                 <p className="text-3xl font-bold text-amber-600">{users.filter((u) => u.status === "Pending").length}</p>
                 <p className="text-xs text-slate-500 mt-1">Pending Approvals</p>
               </div>

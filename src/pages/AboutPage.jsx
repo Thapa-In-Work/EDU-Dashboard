@@ -101,14 +101,12 @@ export default function AboutPage() {
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-purple-600 to-fuchsia-600 p-10 sm:p-14 text-center text-white shadow-2xl shadow-violet-500/30">
-          <div className="absolute -top-10 -right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-blob" />
-          <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-blob" style={{ animationDelay: "5s" }} />
+        <div className="rounded-3xl bg-violet-700 p-10 sm:p-14 text-center text-white shadow-xl">
           <Rocket size={32} className="mx-auto text-white/80" />
           <h2 className="mt-4 text-3xl font-extrabold relative">Want to build the future of learning with us?</h2>
           <p className="mt-3 text-white/80 max-w-lg mx-auto relative">We're always looking for educators, engineers and dreamers who care about better education.</p>
           <div className="mt-7 relative flex flex-wrap justify-center gap-3">
-            <button onClick={() => navigate("/contact")} className="btn-primary btn-shine inline-flex items-center gap-2 text-white font-bold px-7 py-3 rounded-xl">
+            <button onClick={() => navigate("/contact")} className="btn-primary inline-flex items-center gap-2 text-white font-bold px-7 py-3 rounded-lg">
               Get in touch <ArrowRight size={16} />
             </button>
             <button onClick={() => navigate("/login")} className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-7 py-3 rounded-xl text-sm font-bold hover:bg-white/20 transition-all">

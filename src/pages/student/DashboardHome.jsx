@@ -32,10 +32,8 @@ export default function DashboardHome({ onNavigate = () => {} }) {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
-        <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-fuchsia-300/20 blur-2xl pointer-events-none" />
-        <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="rounded-3xl bg-violet-700 text-white p-6 sm:p-7 shadow-lg shadow-violet-600/15">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-white/70 tracking-wide uppercase">{today}</p>
             <h2 className="text-xl sm:text-2xl font-bold mt-1.5 truncate">Welcome back, {name}</h2>

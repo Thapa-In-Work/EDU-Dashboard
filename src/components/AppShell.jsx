@@ -1,19 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X, LogOut, GraduationCap } from "lucide-react";
-
-function PageSkeleton() {
-  return (
-    <div className="space-y-5 animate-fade-in">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[0, 1, 2, 3].map((i) => <div key={i} className="h-24 rounded-2xl skeleton" />)}
-      </div>
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
-        {[0, 1, 2].map((i) => <div key={i} className="h-44 rounded-2xl skeleton" />)}
-      </div>
-      <div className="h-56 rounded-2xl skeleton" />
-    </div>
-  );
-}
+import NotificationBell from "./NotificationBell";
+import FloatingChat from "./FloatingChat";
 
 export default function AppShell({
   navItems = [],
@@ -28,13 +16,6 @@ export default function AppShell({
   children,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    setLoading(true);
-    const t = setTimeout(() => setLoading(false), 220);
-    return () => clearTimeout(t);
-  }, [active]);
 
   function navigate(page) {
     onSelect(page);
@@ -112,13 +93,17 @@ export default function AppShell({
             <Menu size={16} className="text-slate-500" />
           </button>
           <div className="min-w-0">
-            <h1 className="text-base sm:text-lg font-bold text-gradient truncate">{title}</h1>
+            <h1 className="text-base sm:text-lg font-bold text-slate-800 truncate">{title}</h1>
             {subtitle && <p className="text-xs text-slate-400 truncate">{subtitle}</p>}
           </div>
-          <div className="flex items-center gap-3 ml-auto flex-wrap">{header}</div>
+          <div className="flex items-center gap-3 ml-auto flex-wrap">
+            <NotificationBell />
+            {header}
+          </div>
         </div>
-        <div key={active} className="animate-page">{loading ? <PageSkeleton /> : children}</div>
+        <div key={active}>{children}</div>
       </main>
+      <FloatingChat />
     </div>
   );
 }

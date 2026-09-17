@@ -86,7 +86,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <button onClick={() => navigate("/login")}
-              className={`mt-7 w-full py-3 rounded-xl text-sm font-bold transition-all ${p.popular ? "btn-primary btn-shine text-white" : "bg-slate-100 text-slate-700 hover:bg-violet-100 hover:text-violet-700"}`}>
+              className={`mt-7 w-full py-3 rounded-xl text-sm font-bold transition-all ${p.popular ? "btn-primary text-white" : "bg-slate-100 text-slate-700 hover:bg-violet-100 hover:text-violet-700"}`}>
               {p.price === 0 ? "Start Free" : "Choose " + p.name}
             </button>
           </div>

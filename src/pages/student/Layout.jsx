@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, ClipboardList, FileCheck2, Bot, Sparkles,
   StickyNote, Highlighter, Timer, Music2, Calendar, Award,
-  Bell, Search, Flame, Brain
+  Search, Flame, Brain
 } from "lucide-react";
 import DashboardHome from "./DashboardHome";
 import CoursesPage from "./CoursesPage";
@@ -54,7 +54,7 @@ const PAGES = {
 };
 
 const streakWidget = (
-  <div className="m-3 mb-4 p-3 rounded-2xl bg-linear-to-br from-orange-500/20 to-rose-500/10 border border-white/5">
+  <div className="m-3 mb-4 p-3 rounded-2xl bg-orange-500/10 border border-white/10">
     <p className="text-xs text-orange-300 font-semibold flex items-center gap-1"><Flame size={12} /> Learning Streak</p>
     <p className="text-white text-xl font-bold mt-1">12 Days</p>
     <div className="h-1.5 w-full bg-white/10 rounded-full mt-2 overflow-hidden">
@@ -75,10 +75,6 @@ export default function StudentLayout() {
         <Search size={14} className="text-slate-400" />
         <input placeholder="Search courses, quizzes, notes..." className="text-xs outline-none bg-transparent w-full" />
       </div>
-      <button className="relative h-9 w-9 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:border-violet-200 transition">
-        <Bell size={15} className="text-slate-500" />
-        <span className="absolute -top-1 -right-1 h-4 w-4 text-[9px] bg-rose-500 text-white rounded-full flex items-center justify-center">3</span>
-      </button>
       <RoleSwitcher currentRole="student" />
     </>
   );
